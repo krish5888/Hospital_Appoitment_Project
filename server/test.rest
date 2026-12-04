@@ -1,0 +1,83 @@
+### REGISTER DOCTOR
+POST http://localhost:5004/api/user
+Content-Type: application/json
+
+{
+    "name": "Dr. Rahul",
+    "email": "rahul@gmail.com",
+    "password": "123",
+    "role": "doctor"
+}
+
+### REGISTER PATIENT
+POST http://localhost:5004/api/user
+Content-Type: application/json
+
+{
+    "name": "Dhruvi",
+    "email": "dhruvi@gmail.com",
+    "password": "123",
+    "role": "patient"
+}
+
+### REGISTER PATIENT
+POST http://localhost:5004/api/user
+Content-Type: application/json
+
+{
+    "name": "Varsha",
+    "email": "varsha@gmail.com",
+    "password": "123",
+    "role": "patient"
+}
+### LOGIN
+POST http://localhost:5004/api/user/login
+Content-Type: application/json
+
+{
+    "email": "rahul@gmail.com",
+    "password": "123"
+}
+
+### DISPLAY DOCTORS
+GET http://localhost:5004/api/user/doctors
+
+### CREATE SLOT 1
+POST http://localhost:5004/api/appointment/create
+Content-Type: application/json
+
+{
+    "doctorId": "6ae7329ec3672d298ecaee32",
+    "date": "2026-11-05",
+    "startTime": "10:00 AM",
+    "endTime": "10:30 AM"
+}
+### CREATE SLOT 2
+POST http://localhost:5004/api/appointment/create
+Content-Type: application/json
+
+{
+    "doctorId": "6ae7329ec3672d298ecaee32",
+    "date": "2026-11-05",
+    "startTime": "11:00 AM",
+    "endTime": "11:30 AM"
+}
+
+### APPOINTMENTS BY DATE
+GET http://localhost:5004/api/appointment/date/6ae7329ec3672d298ecaee32/2026-11-05
+
+### AVAILABLE SLOTS
+GET http://localhost:5004/api/appointment/available/6ae7329ec3672d298ecaee32/2026-11-05
+
+### BOOK APPOINTMENT
+POST http://localhost:5004/api/appointment/book/6ae7331bc3672d298ecaee3a
+Content-Type: application/json
+
+{
+    "patientId": "6ae733cfc3672d298ecaee3f",
+    "illness": "Fever"
+}
+
+
+### PATIENT HISTORY
+GET http://localhost:5004/api/appointment/history/6ae733cfc3672d298ecaee3f
